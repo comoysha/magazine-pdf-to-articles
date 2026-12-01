@@ -1,0 +1,1 @@
+Extract every article entry from the attached table-of-contents page image(s) in ascending printed page order.

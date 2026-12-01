@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "toc",
+              "article",
+              "masthead",
+              "advertisement",
+              "illustration",
+              "puzzle",
+              "other"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "has_body_text": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page_index",
+          "type",
+          "confidence",
+          "has_body_text",
+          "reason"
+        ]
+      }
+    }
+  },
+  "required": [
+    "pages"
+  ]
+}

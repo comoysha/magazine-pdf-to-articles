@@ -1,0 +1,53 @@
+name: "default"
+route_policy: "auto"
+
+ocr:
+  backend: "mineru"
+  extra_args: []
+
+preflight:
+  enabled: true
+  thumbnail_max_px: 320
+  jpeg_quality: 72
+  batch_size: 6
+  confidence_threshold: 0.8
+  preserve_image_dpi: 150
+
+skip_pages:
+  markers: []
+  digit_ratio: 0.0
+  min_chars: 500
+
+skip_blank_pages: false
+
+toc:
+  keywords:
+    - "contents"
+    - "table of contents"
+    - "in this issue"
+    - "目录"
+  max_toc_pages: 1
+  search_max_gpage: 20
+  pseudo_toc_patterns: []
+  exclude_titles: []
+  column_hint: []
+  use_preflight_toc: true
+  llm_locate_pages: 5
+
+split:
+  offset_fallback: 0
+  calibrate_min_confidence: 0.5
+  anchors_priority:
+    - "title_lv1"
+    - "title_any"
+    - "author"
+    - "page_lv1"
+  drift: 2
+  window_lo: 2
+  window_hi: 4
+  span_warn: 12
+  promote_body_title: false
+  repair_postposed_title_body: false
+
+noise_patterns: []
+max_no_body_articles: 0

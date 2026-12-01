@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
+*$py.class
 .venv/
 .pytest_cache/
 .ruff_cache/
@@ -10,3 +11,4 @@ build/
 .DS_Store
 out/
 _work/
+demo_out/

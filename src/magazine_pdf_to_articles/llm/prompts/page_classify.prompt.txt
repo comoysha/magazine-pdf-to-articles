@@ -1,0 +1,1 @@
+Classify the pages in the exact order shown. The corresponding 0-based `page_index` list is provided below. Return one entry per `page_index`.

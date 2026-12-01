@@ -1,0 +1,34 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "type": "array",
+      "description": "Every TOC entry in ascending printed page order",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ppage": {
+            "type": "integer",
+            "description": "Printed page number shown in the TOC"
+          },
+          "column": {
+            "type": "string",
+            "description": "Section or department name"
+          },
+          "title": {
+            "type": "string",
+            "description": "Main article or column title"
+          },
+          "author": {
+            "type": "string",
+            "description": "Credited author name, or empty string"
+          }
+        },
+        "required": ["ppage", "column", "title", "author"]
+      }
+    }
+  },
+  "required": ["entries"]
+}
