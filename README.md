@@ -37,7 +37,24 @@
   - **硬校验闸门**：对拍目录条目与实际切分结果，区分软告警（跨多页提示）与硬拦截（目录未落地、空文、多篇同起点块撞车、末篇吞页）。
 - 深入阅读：[目录切分、锚点注册表与对拍硬闸](docs/03-toc-splitting-and-validation.md) ｜ 核心实现：[splitter.py](src/magazine_pdf_to_articles/split/splitter.py) · [checks.py](src/magazine_pdf_to_articles/validate/checks.py)
 
-### 4. 真实杂志脏数据防御图鉴（Battle-Tested Playbook）
+### 4. 真实杂志“灾难现场”与视觉防御图鉴（Battle-Tested Playbook）
+
+下面是这套流水线在真实商业外刊中拦截并处理的典型难题现场：
+
+#### ① 复杂目录定位与跨栏提取
+很多期刊目录页**没有显式的 `Contents` 标题**、采用居中窄栏配作者名+页码交错，或与右侧电视预告/公司索引混排。代码打分定位 + 视觉 LLM Schema 强约束输出确保一条不漏、也不被伪目录带偏：
+
+![真实期刊目录定位与抽取难点对照](docs/assets/01-toc-extraction.png)
+
+#### ② 低清视觉预检：挡广告 + 保住高密插画与填字游戏
+在进入昂贵 OCR 前，用 320px 低清缩略图做 8 类页面分型：`advertisement` 直接跳过，`illustration` 与 `puzzle` 走高 DPI 保图短路，避免 VLM 耗尽 token 卡死或输出破碎对话：
+
+![低清视觉预检拦截广告与保图短路](docs/assets/02-preflight-ad-and-puzzle.png)
+
+#### ③ 密集财务表防崩、报头锚点抢救与首字下沉（Drop-Cap）
+证券行情表曾让轻量 OCR **退出码 0 却静默无产物**；周报目录只给专栏名（如 `STREETWISE`）而真标题在正文；巨型首字下沉 `W` 常导致轻量 OCR 吞掉首行：
+
+![密集表格拦截与报头和首字下沉处理](docs/assets/03-table-and-dropcap.png)
 
 | 真实故障现场 | 症状表现 | 本项目的确定性防御 |
 |---|---|---|
@@ -103,6 +120,8 @@ magazine-pdf-to-articles demo -o ./demo_out
 - `01_Features | The Architecture of Reliability.md` 等 4 篇带相对路径图片的 Markdown 文章 + `assets/01/01.png` 等提取配图；
 - `index.html`：双击即可在浏览器打开的**零依赖静态阅读与对拍检验预览页**；
 - `_ir/`：全套可审查的中间契约（`route_probe.json`、`document_ir.json`、`toc_ir.json`、`articles.json`、`validation_report.json`）。
+
+![静态 HTML 预览界面与目录对拍总览](docs/assets/04-html-preview.png)
 
 ### 3. 处理自己的杂志 PDF
 
