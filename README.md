@@ -70,7 +70,7 @@
 ## 端到端流水线架构
 
 ```mermaid
-flowchart LR
+flowchart TD
     PDF["输入杂志 PDF"] --> Probe["Route Probe<br/>(文字层采样预检)"]
     Probe -->|"pass"| Tier1["Tier 1: Text-Layer<br/>(PyMuPDF 分栏/Drop-Cap/去连字符)"]
     Probe -->|"fail / force_ocr"| Preflight["Low-Res VLM Preflight<br/>(8类页面分型 · Fail-Open)"]
